@@ -1,0 +1,927 @@
+<!DOCTYPE html>
+<html>
+	<head>
+	    <title>Job Tracker</title>
+
+		<style>
+			.dashboard {
+
+			    width: 92%;
+
+			    margin: 40px auto;
+
+			    display: flex;
+
+			    justify-content: space-between;
+
+			    gap: 20px;
+			}
+
+			.card {
+
+			    flex: 1;
+
+			    background: white;
+
+			    padding: 22px;
+
+			    height: 140px;
+
+			    border-radius: 24px;
+
+			    text-align: center;
+
+			    display: flex;
+
+			    flex-direction: column;
+
+			    justify-content: center;
+
+			    align-items: center;
+
+			    box-shadow:
+			        0px 10px 25px rgba(0,0,0,0.08);
+
+			    transition: 0.3s;
+			}
+
+			.card:hover {
+
+			    transform: translateY(-5px);
+			}
+
+			.card h3 {
+
+			    color: #7b68ee;
+
+			    margin-bottom: 12px;
+
+			    font-size: 26px;
+
+			    font-weight: 700;
+			}
+
+			.card p {
+
+			    font-size: 42px;
+
+			    font-weight: bold;
+
+			    color: #443c68;
+
+			    margin: 0;
+			}
+
+		    body {
+		        font-family: 'Segoe UI', sans-serif;
+		        background: linear-gradient(135deg, #f6f3ff, #eef2ff);
+		        margin: 0;
+		        padding: 40px;
+		        color: #333;
+		    }
+
+			h1 {
+
+			    text-align: center;
+
+			    font-size: 64px;
+
+			    margin-bottom: 25px;
+
+			    font-weight: 800;
+
+			    letter-spacing: 1px;
+
+			    color: #7b68ee;
+
+			    text-shadow:
+			        0px 6px 14px rgba(123,104,238,0.22);
+			}
+
+			.form-container {
+
+			    width: 500px;
+
+			    margin: auto;
+
+			    background: white;
+
+			    padding: 35px;
+
+			    border-radius: 28px;
+
+			    box-shadow:
+			        0px 10px 30px rgba(0,0,0,0.08);
+			}
+
+		    input {
+		        width: 100%;
+		        padding: 14px;
+		        margin-top: 14px;
+		        border: 1px solid #ddd;
+		        border-radius: 14px;
+		        font-size: 15px;
+		        background-color: #faf9ff;
+		        transition: 0.3s;
+		        box-sizing: border-box;
+		    }
+
+			input {
+
+			    width: 100%;
+
+			    padding: 16px;
+
+			    margin-top: 16px;
+
+			    border: none;
+
+			    border-radius: 16px;
+
+			    background: #f5f1ff;
+
+			    font-size: 16px;
+
+			    box-sizing: border-box;
+
+			    outline: none;
+
+			    transition: 0.3s;
+			}
+
+			input:focus {
+
+			    background: white;
+
+			    box-shadow:
+			        0px 0px 10px rgba(167,139,250,0.3);
+			}
+
+		    button {
+		        width: 100%;
+		        padding: 15px;
+		        margin-top: 22px;
+		        border: none;
+		        border-radius: 14px;
+		        background: linear-gradient(135deg, #9b87f5, #b8a8ff);
+		        color: white;
+		        font-size: 16px;
+		        font-weight: 600;
+		        cursor: pointer;
+		        transition: 0.3s;
+		    }
+
+		    button:hover {
+		        transform: translateY(-2px);
+		        box-shadow: 0px 8px 18px rgba(155,135,245,0.35);
+		    }
+
+		    h2 {
+		        text-align: center;
+		        margin-top: 60px;
+		        color: #443c68;
+		        font-size: 36px;
+		        font-weight: 700;
+		    }
+
+		    table {
+		        width: 92%;
+		        margin: 30px auto;
+		        border-collapse: separate;
+		        border-spacing: 0;
+		        overflow: hidden;
+		        border-radius: 22px;
+		        background: white;
+		        box-shadow: 0px 10px 30px rgba(0,0,0,0.08);
+		    }
+
+		    th {
+		        background: linear-gradient(135deg, #b8a8ff, #d4c8ff);
+		        color: #443c68;
+		        padding: 18px;
+		        font-size: 16px;
+		        font-weight: 700;
+		        text-transform: uppercase;
+		        letter-spacing: 0.5px;
+		    }
+
+		    td {
+		        padding: 16px;
+		        text-align: center;
+		        font-size: 15px;
+		        color: #555;
+		        border-bottom: 1px solid #f1f1f1;
+		    }
+
+		    tr:nth-child(even) {
+		        background-color: #faf8ff;
+		    }
+
+		    tr:hover {
+		        background-color: #f2edff;
+		        transition: 0.3s;
+		    }
+			.search-container {
+
+			    width: 92%;
+
+			    margin: 20px auto;
+
+			    display: flex;
+
+			    gap: 15px;
+			}
+
+			.search-container input {
+
+			    flex: 1;
+			}
+
+			.search-container button {
+
+			    width: 140px;
+			}
+			.status {
+
+			    display: inline-block;
+
+			    padding: 10px 18px;
+
+			    border-radius: 20px;
+
+			    background: linear-gradient(
+			        135deg,
+			        #8b5cf6,
+			        #a78bfa
+			    );
+
+			    color: white;
+
+			    font-size: 14px;
+
+			    font-weight: bold;
+
+			    text-align: center;
+
+			    min-width: 90px;
+
+			    box-shadow:
+			        0px 4px 10px rgba(139,92,246,0.25);
+			}
+			.Applied {
+
+			    background: #8b5cf6;
+			}
+
+			.Interview {
+
+			    background: #f59e0b;
+			}
+
+			.Selected {
+
+			    background: #10b981;
+			}
+
+			.Rejected {
+
+			    background: #ef4444;
+			}
+			select {
+
+			    width: 100%;
+
+			    padding: 16px;
+
+			    margin-top: 16px;
+
+			    border: none;
+
+			    border-radius: 16px;
+
+			    background: #f5f1ff;
+
+			    font-size: 16px;
+
+			    box-sizing: border-box;
+
+			    outline: none;
+
+			    transition: 0.3s;
+
+			    color: #555;
+			}
+
+			select:focus {
+
+			    background: white;
+
+			    box-shadow:
+			        0px 0px 10px rgba(167,139,250,0.3);
+			}
+			.theme-toggle {
+
+			    text-align: right;
+
+			    margin-bottom: 20px;
+			}
+
+			.dark-mode {
+
+			    background: linear-gradient(
+			        135deg,
+			        #1e1e2f,
+			        #2b2b45
+			    );
+
+			    color: white;
+			}
+
+			.dark-mode .form-container,
+			.dark-mode .card,
+			.dark-mode table {
+
+			    background: #2f2f4f;
+
+			    color: white;
+			}
+
+			.dark-mode th {
+
+			    background: linear-gradient(
+			        135deg,
+			        #6d5dfc,
+			        #8a7dff
+			    );
+
+			    color: white;
+			}
+
+			.dark-mode td {
+
+			    color: #f1f1f1;
+			}
+
+			.dark-mode input,
+			.dark-mode select {
+
+			    background: #44446a;
+
+			    color: white;
+			}
+
+			.dark-mode h1,
+			.dark-mode h2,
+			.dark-mode .card h3,
+			.dark-mode .card p {
+
+			    color: white;
+			}
+			.theme-btn {
+
+			    width: auto;
+
+			    padding: 12px 22px;
+
+			    border-radius: 14px;
+
+			    font-size: 15px;
+
+			    font-weight: bold;
+
+			    background: linear-gradient(
+			        135deg,
+			        #7b68ee,
+			        #a78bfa
+			    );
+
+			    border: none;
+
+			    color: white;
+
+			    cursor: pointer;
+
+			    box-shadow:
+			        0px 6px 15px rgba(123,104,238,0.25);
+			}
+			.dark-mode table {
+
+			    background: #2f2f4f;
+
+			    color: white;
+			}
+
+			.dark-mode tr:nth-child(even) {
+
+			    background: #3a3a5f;
+			}
+
+			.dark-mode tr:nth-child(odd) {
+
+			    background: #2f2f4f;
+			}
+
+			.dark-mode td {
+
+			    color: white;
+			}
+
+			.dark-mode th {
+
+			    background: linear-gradient(
+			        135deg,
+			        #7b68ee,
+			        #9f8cff
+			    );
+
+			    color: white;
+			}
+			td button {
+
+			    width: 120px;
+
+			    margin: 6px;
+
+			    padding: 10px;
+
+			    border-radius: 14px;
+
+			    font-size: 14px;
+			}
+			.empty-message {
+
+			    text-align: center;
+
+			    padding: 30px;
+
+			    font-size: 20px;
+
+			    font-weight: bold;
+
+			    color: #7b68ee;
+			}
+
+		</style>
+
+	</head>
+<body>
+	<div class="form-container">
+		
+
+    <h1>JobTracker Application</h1>
+	<div class="theme-toggle">
+
+	    <button class="theme-btn"
+	            onclick="toggleTheme()">
+
+	        Dark Mode
+
+	    </button>
+
+	</div>
+
+    <input type="text" id="companyName" placeholder="Company Name">
+    <br><br>
+
+    <input type="text" id="role" placeholder="Role">
+    <br><br>
+
+	<select id="status">
+
+	    <option value="">Select Status</option>
+
+	    <option value="Applied">Applied</option>
+
+	    <option value="Interview">Interview</option>
+
+	    <option value="Selected">Selected</option>
+
+	    <option value="Rejected">Rejected</option>
+
+	</select>
+    <br><br>
+
+    <input type="text" id="appliedDate" placeholder="Applied Date">
+    <br><br>
+
+    <button onclick="addApplication()">Add Application</button>
+	</div>
+	<div class="dashboard">
+
+	    <div class="card">
+	        <h3>Total</h3>
+	        <p id="totalCount">0</p>
+	    </div>
+
+	    <div class="card">
+	        <h3>Applied</h3>
+	        <p id="appliedCount">0</p>
+	    </div>
+
+	    <div class="card">
+	        <h3>Interview</h3>
+	        <p id="interviewCount">0</p>
+	    </div>
+
+	    <div class="card">
+	        <h3>Selected</h3>
+	        <p id="selectedCount">0</p>
+	    </div>
+
+	</div>
+	<div class="search-container">
+
+	    <input
+	        type="text"
+	        id="searchInput"
+	        placeholder="Search Company..."
+	    >
+
+	    <select id="filterStatus"
+	            onchange="filterApplications()">
+
+	        <option value="All">
+	            All Status
+	        </option>
+
+	        <option value="Applied">
+	            Applied
+	        </option>
+
+	        <option value="Interview">
+	            Interview
+	        </option>
+
+	        <option value="Selected">
+	            Selected
+	        </option>
+
+	        <option value="Rejected">
+	            Rejected
+	        </option>
+
+	    </select>
+
+	    <select id="sortOption"
+	            onchange="sortApplications()">
+
+	        <option value="">
+	            Sort By
+	        </option>
+
+	        <option value="newest">
+	            Newest
+	        </option>
+
+	        <option value="oldest">
+	            Oldest
+	        </option>
+
+	        <option value="company">
+	            Company Name
+	        </option>
+
+	    </select>
+
+	    <button onclick="searchApplications()">
+	        Search
+	    </button>
+
+	    <button onclick="loadApplications()">
+	        Reset
+	    </button>
+
+	</div>
+	<h2>Applications</h2>
+
+	<table border="1">
+
+	    <thead>
+	        <tr>
+	            <th>ID</th>
+	            <th>Company</th>
+	            <th>Role</th>
+	            <th>Status</th>
+	            <th>Applied Date</th>
+				<th>Action</th>
+	        </tr>
+	    </thead>
+
+	    <tbody id="applicationTableBody">
+
+	    </tbody>
+
+	</table>
+
+	<script>
+
+	async function addApplication() {
+
+	    const application = {
+
+	        companyName: document.getElementById("companyName").value,
+
+	        role: document.getElementById("role").value,
+
+	        status: document.getElementById("status").value,
+
+	        appliedDate: document.getElementById("appliedDate").value
+	    };
+
+	    const response = await fetch(
+	        "http://localhost:8080/add",
+	        {
+
+	            method: "POST",
+
+	            headers: {
+	                "Content-Type": "application/json"
+	            },
+
+	            body: JSON.stringify(application)
+	        }
+	    );
+
+	    await response.json();
+
+	    alert("Application Added Successfully");
+
+	    loadApplications();
+	}
+
+	async function loadApplications() {
+
+	    const response = await fetch(
+	        "http://localhost:8080/all"
+	    );
+
+	    const applications = await response.json();
+
+	    document.getElementById("totalCount").innerText =
+	        applications.length;
+
+	    document.getElementById("appliedCount").innerText =
+	        applications.filter(app =>
+	            app.status === "Applied"
+	        ).length;
+
+	    document.getElementById("interviewCount").innerText =
+	        applications.filter(app =>
+	            app.status === "Interview"
+	        ).length;
+
+	    document.getElementById("selectedCount").innerText =
+	        applications.filter(app =>
+	            app.status === "Selected"
+	        ).length;
+
+	    renderApplications(applications);
+	}
+
+	function renderApplications(applications) {
+
+	    const tableBody =
+	        document.getElementById(
+	            "applicationTableBody"
+	        );
+
+	    tableBody.innerHTML = "";
+
+	    if(applications.length === 0) {
+
+	        tableBody.innerHTML = `
+	            <tr>
+	                <td colspan="6"
+	                    class="empty-message">
+
+	                    No Applications Found
+
+	                </td>
+	            </tr>
+	        `;
+
+	        return;
+	    }
+
+	    applications.forEach(application => {
+
+	        const row = `
+	            <tr>
+
+	                <td>${application.id}</td>
+
+	                <td>${application.companyName}</td>
+
+	                <td>${application.role}</td>
+
+	                <td>
+
+	                    <span class="status">
+	                        ${application.status}
+	                    </span>
+
+	                </td>
+
+	                <td>${application.appliedDate}</td>
+
+	                <td>
+
+	                    <button onclick="updateStatus(${application.id})">
+	                        Edit
+	                    </button>
+
+	                    <button onclick="deleteApplication(${application.id})">
+	                        Delete
+	                    </button>
+
+	                </td>
+
+	            </tr>
+	        `;
+
+	        tableBody.innerHTML += row;
+	    });
+	}
+
+	async function deleteApplication(id) {
+
+	    await fetch(
+	        `http://localhost:8080/delete/${id}`,
+	        {
+	            method: "DELETE"
+	        }
+	    );
+
+	    alert("Application Deleted");
+
+	    loadApplications();
+	}
+
+	async function updateStatus(id) {
+
+	    const newStatus = prompt(
+	        "Enter New Status"
+	    );
+
+	    if(!newStatus) {
+	        return;
+	    }
+
+	    const response = await fetch(
+	        `http://localhost:8080/application/${id}`
+	    );
+
+	    const application = await response.json();
+
+	    const updatedApplication = {
+
+	        companyName: application.companyName,
+
+	        role: application.role,
+
+	        status: newStatus,
+
+	        appliedDate: application.appliedDate
+	    };
+
+	    await fetch(
+	        `http://localhost:8080/update/${id}`,
+	        {
+	            method: "PUT",
+
+	            headers: {
+	                "Content-Type": "application/json"
+	            },
+
+	            body: JSON.stringify(updatedApplication)
+	        }
+	    );
+
+	    alert("Status Updated");
+
+	    loadApplications();
+	}
+
+	async function searchApplications() {
+
+	    const company =
+	        document.getElementById(
+	            "searchInput"
+	        ).value;
+
+	    const response = await fetch(
+	        `http://localhost:8080/search/${company}`
+	    );
+
+	    const applications =
+	        await response.json();
+
+	    renderApplications(applications);
+	}
+
+	async function filterApplications() {
+
+	    const selectedStatus =
+	        document.getElementById(
+	            "filterStatus"
+	        ).value;
+
+	    if(selectedStatus === "All") {
+
+	        loadApplications();
+
+	        return;
+	    }
+
+	    const response = await fetch(
+	        `http://localhost:8080/status/${selectedStatus}`
+	    );
+
+	    const applications =
+	        await response.json();
+
+	    renderApplications(applications);
+	}
+
+	async function sortApplications() {
+
+	    const response = await fetch(
+	        "http://localhost:8080/all"
+	    );
+
+	    let applications =
+	        await response.json();
+
+	    const sortOption =
+	        document.getElementById(
+	            "sortOption"
+	        ).value;
+
+	    if(sortOption === "newest") {
+
+	        applications.sort((a, b) =>
+	            b.id - a.id
+	        );
+	    }
+
+	    else if(sortOption === "oldest") {
+
+	        applications.sort((a, b) =>
+	            a.id - b.id
+	        );
+	    }
+
+	    else if(sortOption === "company") {
+
+	        applications.sort((a, b) =>
+	            a.companyName.localeCompare(
+	                b.companyName
+	            )
+	        );
+	    }
+
+	    renderApplications(applications);
+	}
+
+	function toggleTheme() {
+
+	    document.body.classList.toggle(
+	        "dark-mode"
+	    );
+
+	    if(
+	        document.body.classList.contains(
+	            "dark-mode"
+	        )
+	    ) {
+
+	        localStorage.setItem(
+	            "theme",
+	            "dark"
+	        );
+
+	    } else {
+
+	        localStorage.setItem(
+	            "theme",
+	            "light"
+	        );
+	    }
+	}
+
+	if(
+	    localStorage.getItem("theme")
+	    === "dark"
+	) {
+
+	    document.body.classList.add(
+	        "dark-mode"
+	    );
+	}
+
+	loadApplications();
+
+	</script>
+
+</body>
+</html>
